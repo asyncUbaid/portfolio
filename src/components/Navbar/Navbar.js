@@ -7,6 +7,7 @@ import "./Navbar.css";
     "about",
     "skills",
     "experience",
+    "projects",
     "contact",
   ];
 function Navbar({ onOpenResumeEditor }) {

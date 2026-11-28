@@ -42,6 +42,30 @@ export const getExperience = async () => {
   return getSheet("Experience");
 };
 
+export const getProjects = async () => {
+  const rows = await getSheet("Projects");
+
+  return rows
+    .filter((project) => {
+      const visible = project.Visible?.trim().toLowerCase();
+      return project.Project?.trim() && visible !== "false";
+    })
+    .sort((first, second) => {
+      const firstOrder = first.Order?.trim();
+      const secondOrder = second.Order?.trim();
+
+      if (!firstOrder) {
+        return secondOrder ? 1 : 0;
+      }
+
+      if (!secondOrder) {
+        return -1;
+      }
+
+      return Number(firstOrder) - Number(secondOrder);
+    });
+};
+
 export const getTools = async () => {
   return getSheet("Tools");
 };
