@@ -11,8 +11,40 @@ REACT_APP_GOOGLE_SHEET_ID=your_spreadsheet_id
 
 Use the spreadsheet ID from its URL, ensure the spreadsheet is accessible to
 the OpenSheet service, and verify that the worksheet tabs are named `Profile`,
-`Skills`, `Experience`, `Tools`, `Socials`, and `Stats`. Restart the development
+`Skills`, `Experience`, `Projects`, `Tools`, `Socials`, and `Stats`. Restart the development
 server after changing environment variables. `.env.local` is ignored by Git.
+
+### Projects worksheet
+
+Add a worksheet tab named `Projects`. Use the following column headers in row 1
+(spelling and capitalization matter):
+
+| Column | What to enter |
+| --- | --- |
+| `Order` | Optional number; smaller numbers appear first. |
+| `Visible` | Optional `TRUE`/`FALSE`; `FALSE` hides a row. |
+| `Featured` | Optional `TRUE` to show the project in a larger featured card. |
+| `Project` | Project name (required). |
+| `Status` | `Live` or `In development`. A project without a live URL is treated as in development. |
+| `Company` | Company or organization connected to the project. |
+| `Role` | Your role on the project. |
+| `Period` | Dates or period, for example `Jan 2024 – Jun 2024`. |
+| `Description` | Short project overview. |
+| `MyWork` | Your responsibilities, contributions, or outcome. |
+| `TechStack` | Technologies separated by commas, for example `React, Node.js, PostgreSQL`. |
+| `ImageURLs` | Public image URLs separated by commas. The first is the cover; up to three more appear as thumbnails. |
+| `LiveURL` | Deployed project URL, if available. |
+| `SourceURL` | Repository or source URL; shown as “View source” for projects still in development. |
+
+Example row:
+
+```text
+1 | TRUE | TRUE | Analytics Dashboard | In development | Acme | Frontend Developer | 2024 | A dashboard for exploring product usage. | Built the responsive dashboard and reusable chart components. | React, TypeScript, Recharts | https://example.com/dashboard.png, https://example.com/chart.png | | https://github.com/example/dashboard
+```
+
+Keep the spreadsheet publicly accessible to the OpenSheet service, and use
+publicly accessible image URLs. Add at least one project row to populate the
+section.
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 

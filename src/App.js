@@ -3,6 +3,7 @@ import Hero from "./components/Hero/Hero";
 import About from "./components/About/About";
 import Skills from "./components/Skills/Skills";
 import Experience from "./components/Experience/Experience";
+import Projects from "./components/Projects/Projects";
 import Tools from "./components/Tools/Tools";
 import Contact from "./components/Contact/Contact";
 import Footer from "./components/Footer/Footer";
@@ -22,6 +23,7 @@ function App() {
     profile,
     skills,
     experience,
+    projects,
     tools,
     socials,
     stats,
@@ -90,6 +92,8 @@ function App() {
 <Skills skills={skills} />
 
 <Experience experience={experience} />
+
+<Projects projects={projects} />
 
 <Tools tools={tools} />
 
