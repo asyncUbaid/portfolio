@@ -12,13 +12,11 @@ import usePortfolioData from "./hooks/usePortfolioData";
 import Stats from "./components/Stats/Stats";
 import { useEffect, useState } from "react";
 import Loader from "./components/Loader/Loader";
-import ResumeEditor from "./components/ResumeEditor/ResumeEditor";
 import "./App.css";
 
 function App() {
 
-    const [loading, setLoading] = useState(true);
-  const [showResumeEditor, setShowResumeEditor] = useState(false);
+  const [loading, setLoading] = useState(true);
   const {
     profile,
     skills,
@@ -66,13 +64,9 @@ function App() {
     return <Loader />;
   }
 
-  if (showResumeEditor) {
-    return <ResumeEditor onClose={() => setShowResumeEditor(false)} />;
-  }
-
   return (
     <>
-<Navbar onOpenResumeEditor={() => setShowResumeEditor(true)} />
+<Navbar />
 
 {portfolioError && (
   <div className="portfolio-data-error" role="alert">
